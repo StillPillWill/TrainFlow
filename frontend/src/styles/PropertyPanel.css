@@ -1,0 +1,233 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   PropertyPanel — Slide-in node property editor
+   Professional dark theme matching ComfyUI aesthetics
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.tf-pp-panel {
+  position: fixed;
+  top: 48px;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  background: var(--bg-panel, #222226);
+  border-left: 1px solid var(--border-subtle, rgba(255,255,255,0.06));
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.4);
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+}
+
+.tf-pp-panel--open {
+  transform: translateX(0);
+}
+
+/* ── Header ── */
+.tf-pp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.06));
+  flex-shrink: 0;
+  background: var(--bg-elevated, #2a2a2e);
+}
+
+.tf-pp-header-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tf-pp-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #e8e8e8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-pp-node-id {
+  font-size: 11px;
+  color: var(--text-muted, #888);
+  flex-shrink: 0;
+  font-family: "SF Mono", "Cascadia Code", "Consolas", monospace;
+}
+
+.tf-pp-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #888);
+  cursor: pointer;
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm, 4px);
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.tf-pp-close:hover {
+  background: var(--bg-hover, #333338);
+  color: var(--text-primary, #e8e8e8);
+}
+
+/* ── Body ── */
+.tf-pp-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+}
+
+.tf-pp-empty {
+  color: var(--text-muted, #888);
+  font-size: 12px;
+  text-align: center;
+  padding: 32px 0;
+}
+
+/* ── Fields ── */
+.tf-pp-field {
+  margin-bottom: 12px;
+}
+
+.tf-pp-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary, #b0b0b0);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 5px;
+}
+
+.tf-pp-input,
+.tf-pp-select {
+  width: 100%;
+  background: var(--bg-input, #1e1e22);
+  border: 1px solid var(--border-default, #3a3a40);
+  color: var(--text-primary, #e8e8e8);
+  border-radius: var(--radius-sm, 4px);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tf-pp-input:hover,
+.tf-pp-select:hover {
+  border-color: var(--border-strong, #4a4a50);
+}
+
+.tf-pp-input:focus,
+.tf-pp-select:focus {
+  border-color: var(--accent, #4a9eff);
+  box-shadow: 0 0 0 2px var(--accent-muted, rgba(74, 158, 255, 0.15));
+}
+
+.tf-pp-select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+/* ── Toggle switch ── */
+.tf-pp-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tf-pp-toggle-row .tf-pp-label {
+  margin-bottom: 0;
+}
+
+.tf-pp-toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  background: var(--bg-active, #3a3a40);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.tf-pp-toggle:hover {
+  background: var(--border-strong, #4a4a50);
+}
+
+.tf-pp-toggle--on {
+  background: var(--accent, #4a9eff);
+}
+
+.tf-pp-toggle--on:hover {
+  background: var(--accent-hover, #5aadff);
+}
+
+.tf-pp-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.tf-pp-toggle--on .tf-pp-toggle-knob {
+  transform: translateX(16px);
+}
+
+/* ── Action button ── */
+.tf-pp-btn-action {
+  width: 100%;
+  padding: 7px 12px;
+  background: var(--bg-elevated, #2a2a2e);
+  border: 1px solid var(--border-default, #3a3a40);
+  color: var(--text-primary, #e8e8e8);
+  border-radius: var(--radius-sm, 4px);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.tf-pp-btn-action:hover {
+  background: var(--bg-hover, #333338);
+  border-color: var(--border-strong, #4a4a50);
+}
+
+/* ── Footer ── */
+.tf-pp-footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.06));
+  flex-shrink: 0;
+  background: var(--bg-elevated, #2a2a2e);
+}
+
+.tf-pp-edit-btn {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--accent, #4a9eff);
+  border: none;
+  color: #fff;
+  border-radius: var(--radius-sm, 4px);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.tf-pp-edit-btn:hover {
+  background: var(--accent-hover, #5aadff);
+}

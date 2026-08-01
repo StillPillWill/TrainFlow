@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   litegraph-overrides.css — Node styling
+   Uses CSS variables from index.css. Avoids !important where possible.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Canvas background ── */
+.litegraph.litecanvas {
+  background-color: var(--bg-base) !important;
+}
+
+/* ── Node bodies ── */
+.lgraphcanvas .node {
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  filter: none;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.lgraphcanvas .node:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.lgraphcanvas .node.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-sm);
+}
+
+/* ── Node title bar ── */
+.lgraphcanvas .node .title {
+  background: var(--bg-elevated) !important;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 28px;
+  padding: 0 10px;
+}
+
+.lgraphcanvas .node .title-text {
+  color: var(--text-primary);
+}
+
+/* ── Node body content ── */
+.lgraphcanvas .node .body {
+  background: transparent;
+}
+
+.lgraphcanvas .node .body-content {
+  padding: 6px 10px;
+}
+
+/* ── Input/output slots ── */
+.lgraphcanvas .node .input-title,
+.lgraphcanvas .node .output-title {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.lgraphcanvas .node .input-title:hover,
+.lgraphcanvas .node .output-title:hover {
+  color: var(--text-primary);
+}
+
+/* ── Slot connectors (dots) ── */
+.lgraphcanvas .node .input-connector,
+.lgraphcanvas .node .output-connector {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.lgraphcanvas .node .input-connector:hover,
+.lgraphcanvas .node .output-connector:hover {
+  transform: scale(1.4);
+  box-shadow: 0 0 6px rgba(74, 158, 255, 0.5);
+}
+
+/* ── Widgets inside nodes ── */
+.lgraphcanvas .node .widget {
+  margin: 2px 0;
+  padding: 2px 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 11px;
+}
+
+.lgraphcanvas .node .widget input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+.lgraphcanvas .node .widget select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 2px 4px;
+  font-size: 11px;
+}
+
+/* ── Wire/link styling ── */
+.lgraphcanvas .link-line {
+  stroke-width: 2;
+  stroke: var(--border-strong);
+  fill: none;
+  opacity: 0.9;
+}
+
+.lgraphcanvas .link-line.selected {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+/* ── Wire glow on hover ── */
+.lgraphcanvas .link-line:hover {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 3px rgba(74, 158, 255, 0.3));
+}
+
+/* ── Mini-map ── */
+.litegraph .minimap {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Context menu ── */
+.graphcontextmenu {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+}
+
+.graphcontextmenu .item {
+  color: var(--text-primary);
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.graphcontextmenu .item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.graphcontextmenu .item.disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+/* ── Selection rectangle ── */
+.lgraphcanvas .selection-rect {
+  fill: rgba(74, 158, 255, 0.08);
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 4 2;
+}

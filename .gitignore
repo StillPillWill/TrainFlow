@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+frontend/dist/
+backend/dist/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test output
+test_mnist_gui.py
+audit_*.txt
+verify_*.txt
+bug_audit_*.txt
+ui_component_audit.txt
+feature_requirements.txt
+EDITOR_ARCHITECTURE.md
+SPEC_VALIDATION.md
+
+# Data
+backend/data/
+*.pt
+*.pth
+*.onnx
+
+# Temporary
+.cache/
+tmp/
+temp/

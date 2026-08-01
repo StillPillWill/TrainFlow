@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TrainFlow — ComfyUI-Inspired Professional Dark Theme
+   SINGLE SOURCE OF TRUTH — all components should use these variables
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* ── Surface hierarchy (darkest → lightest) ── */
+  --bg-base: #1a1a1e;
+  --bg-panel: #222226;
+  --bg-elevated: #2a2a2e;
+  --bg-input: #1e1e22;
+  --bg-hover: #333338;
+  --bg-active: #3a3a40;
+
+  /* ── Borders ── */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: #3a3a40;
+  --border-strong: #4a4a50;
+  --border-focus: #4a9eff;
+
+  /* ── Text ── */
+  --text-primary: #e8e8e8;
+  --text-secondary: #b0b0b0;
+  --text-muted: #888888;
+  --text-disabled: #555555;
+
+  /* ── Accent colors ── */
+  --accent: #4a9eff;
+  --accent-hover: #5aadff;
+  --accent-muted: rgba(74, 158, 255, 0.15);
+  --success: #51cf66;
+  --success-muted: rgba(81, 207, 102, 0.15);
+  --error: #ff6b6b;
+  --error-muted: rgba(255, 107, 107, 0.15);
+  --warning: #ffd43b;
+  --warning-muted: rgba(255, 212, 59, 0.15);
+
+  /* ── Node category colors ── */
+  --node-data: #2a6496;
+  --node-model: #c0392b;
+  --node-training: #27ae60;
+  --node-eval: #f39c12;
+  --node-utility: #7f8c8d;
+  --node-custom: #9b59b6;
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  /* ── Transitions ── */
+  --transition-fast: 0.12s ease;
+  --transition-normal: 0.2s ease;
+
+  /* ── Radii ── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ── Selection ── */
+::selection { background: var(--accent-muted); color: var(--text-primary); }
+
+/* ── Focus ring ── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ── LiteGraph canvas bg ── */
+.litegraph.litecanvas { background-color: var(--bg-base) !important; }
+
+/* ── Base element styles ── */
+input, select, textarea { font-family: inherit; font-size: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a, button, [role="button"], input, select {
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES — Use these instead of inline styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Surfaces */
+.tf-bg-base { background: var(--bg-base); }
+.tf-bg-panel { background: var(--bg-panel); }
+.tf-bg-elevated { background: var(--bg-elevated); }
+.tf-bg-input { background: var(--bg-input); }
+
+/* Borders */
+.tf-border { border: 1px solid var(--border-subtle); }
+.tf-border-default { border: 1px solid var(--border-default); }
+
+/* Text */
+.tf-text-primary { color: var(--text-primary); }
+.tf-text-secondary { color: var(--text-secondary); }
+.tf-text-muted { color: var(--text-muted); }
+
+/* Interactive */
+.tf-hover { transition: background var(--transition-fast); }
+.tf-hover:hover { background: var(--bg-hover); }
+
+/* Panel sections */
+.tf-panel-section {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* Section headers */
+.tf-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Inputs */
+.tf-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.tf-input:hover { border-color: var(--border-strong); }
+.tf-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-muted); }
+
+/* Buttons */
+.tf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+.tf-btn-primary { background: var(--accent); color: #fff; }
+.tf-btn-primary:hover { background: var(--accent-hover); }
+.tf-btn-primary:disabled { background: var(--bg-active); color: var(--text-disabled); cursor: not-allowed; }
+.tf-btn-danger { background: var(--error-muted); color: var(--error); }
+.tf-btn-danger:hover { background: var(--error); color: #fff; }
+.tf-btn-ghost { background: transparent; color: var(--text-secondary); }
+.tf-btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* Badges */
+.tf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.tf-badge-success { background: var(--success-muted); color: var(--success); }
+.tf-badge-error { background: var(--error-muted); color: var(--error); }
+.tf-badge-warning { background: var(--warning-muted); color: var(--warning); }
+.tf-badge-neutral { background: rgba(255,255,255,0.06); color: var(--text-secondary); }
